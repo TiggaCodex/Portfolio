@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 const Footer = () => {
-  // Scroll to top function
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -19,13 +19,11 @@ const Footer = () => {
   return (
     <footer className="footer-section">
 
-      {/* Background blur blobs (same style as hero) */}
       <div className="footer-blur blur1"></div>
       <div className="footer-blur blur2"></div>
 
       <div className="container footer-container glass-card">
         
-        {/* Brand + description */}
         <div className="footer-left">
           <h2 className="footer-logo">Saad Olayinka</h2>
           <p className="footer-desc">
@@ -34,13 +32,12 @@ const Footer = () => {
           </p>
 
           <ul className="footer-contact">
-            <li><Mail size={18}/> saad@example.com</li>
-            <li><Phone size={18}/> +234 800 000 0000</li>
-            <li><MapPin size={18}/> Kwara, Nigeria</li>
+            <li><Mail size={18}/> saadolayinkatajudeen@gmail.com</li>
+            <li><Phone size={18}/> +2348142696998, +2348114965493</li>
+            <li><MapPin size={18}/>Ilorin, Kwara State, Nigeria</li>
           </ul>
         </div>
 
-        {/* Socials */}
         <div className="footer-right">
           <h3>Connect with me</h3>
 
@@ -65,12 +62,10 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom text */}
       <div className="footer-bottom">
         © {new Date().getFullYear()} Saad Olayinka. Built with passion and precision.
       </div>
 
-      {/* Back to top button */}
       <button onClick={scrollToTop} className="back-to-top">
         <ArrowUp size={20}/>
       </button>

@@ -6,23 +6,23 @@ const projects = [
   {
     title: "Task Manager App",
     desc: "A clean productivity app for tracking and managing daily tasks efficiently.",
-    tags: ["React", "LocalStorage", "Framer Motion"],
+    tags: ["React", "Firebase", "Framer Motion"],
     live: "#",
     github: "#",
   },
   {
-    title: "E-Commerce UI",
-    desc: "Modern shopping interface focused on smooth navigation and accessibility.",
-    tags: ["Next.js", "Tailwind", "Stripe"],
-    live: "#",
-    github: "#",
+    title: "SwiftDrop",
+    desc: "Modern Delivery and logistic web application that allows users to track their Deliveries seamleslly",
+    tags: ["React", "Tailwind", "Javascript", "CSS"],
+    live: "https://swifdrop.netlify.app/",
+    github: "https://github.com/TiggaCodex/Swiftdropcollab",
   },
   {
     title: "Portfolio Website",
     desc: "Personal portfolio showcasing modern web design and animations.",
     tags: ["Vite", "PostCSS", "EmailJS"],
-    live: "#",
-    github: "#",
+    live: "https://portfolio-eta-flax-87.vercel.app/",
+    github: "https://github.com/TiggaCodex/Portfolio",
   },
 ];
 

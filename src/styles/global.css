@@ -682,7 +682,7 @@ section {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 1rem;
 }
-/* Footer section (matches Hero look) */
+
 .footer-section {
   position: relative;
   padding: 4rem 1rem;
@@ -692,7 +692,6 @@ section {
   margin-top: 4rem;
 }
 
-/* Glass container */
 .footer-container {
   padding: 3rem 2rem;
   border-radius: 25px;
@@ -707,7 +706,6 @@ section {
   z-index: 2;
 }
 
-/* Footer blur blobs — matching Hero style */
 .footer-blur {
   position: absolute;
   border-radius: 50%;
@@ -730,7 +728,6 @@ section {
   right: -140px;
 }
 
-/* Left side */
 .footer-left {
   flex: 1;
   min-width: 260px;
@@ -748,7 +745,6 @@ section {
   margin-bottom: 1.5rem;
 }
 
-/* Contact list */
 .footer-contact {
   list-style: none;
   padding: 0;
@@ -761,13 +757,11 @@ section {
   color: #94a3b8;
 }
 
-/* Right side */
 .footer-right h3 {
   color: #f0f4f8;
   margin-bottom: 1rem;
 }
 
-/* Social icons */
 .social-icons {
   display: flex;
   gap: 1rem;
@@ -792,7 +786,6 @@ section {
 .social-icon.linkedin:hover { background: #0a66c2; }
 .social-icon.github:hover { background: #171515; }
 
-/* Bottom bar */
 .footer-bottom {
   margin-top: 2.5rem;
   text-align: center;
@@ -802,7 +795,6 @@ section {
   position: relative;
 }
 
-/* Back to top button */
 .back-to-top {
   position: absolute;
   right: 30px;
@@ -841,7 +833,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Global container */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -849,7 +840,6 @@ body {
   padding: 0 1rem;
 }
 
-/* Responsive typography */
 h1, h2, h3 {
   line-height: 1.2;
 }
@@ -858,7 +848,6 @@ p {
   line-height: 1.6;
 }
 
-/* Buttons */
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
@@ -873,7 +862,6 @@ p {
   transform: translateY(-3px);
 }
 
-/* 🔸 Responsive grid helpers */
 .section {
   padding: 4rem 0;
 }
@@ -916,7 +904,7 @@ p {
   cursor: pointer;
 }
 
-/* 🔸 Responsive Navbar */
+
 @media (max-width: 768px) {
   .nav-links {
     display: none;
@@ -967,7 +955,6 @@ p {
   color: #cbd5e1;
 }
 
-/* 🔸 Responsive Hero */
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
