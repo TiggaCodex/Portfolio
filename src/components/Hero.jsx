@@ -47,7 +47,6 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Background gradient blobs */}
       <div className="bg-blur blur1"></div>
       <div className="bg-blur blur2"></div>
     </section>
