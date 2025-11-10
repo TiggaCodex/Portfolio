@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="#0f172a"/>
+  <g transform="translate(400,260)">
+    <circle cx="0" cy="140" r="240" fill="url(#g)" opacity="0.17"/>
+    <circle cx="0" cy="120" r="200" fill="white" opacity="0.03"/>
+  </g>
+  <text x="50%" y="85%" font-size="48" font-family="Poppins, sans-serif" fill="#e2e8f0" text-anchor="middle">Saad Olayinka</text>
+</svg>
