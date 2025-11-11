@@ -1,63 +1,99 @@
-import React, { useState } from "react";
-// Uncomment if using Firebase
-// import { addMessage } from "../firebase"; 
-// Formspree endpoint
-const FORMSPREE_URL = "https://formspree.io/f/manawrje";
+import React, { useRef, useState } from "react";
+import emailjs from "emailjs-com";
+import Swal from "sweetalert2";
+import "sweetalert2/dist/sweetalert2.min.css"; 
 
 const ContactSection = () => {
-  const [status, setStatus] = useState("");
+  const form = useRef();
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const sendEmail = (e) => {
     e.preventDefault();
+    setLoading(true);
 
-    const data = {
-      name: e.target.name.value,
-      email: e.target.email.value,
-      message: e.target.message.value,
-      createdAt: new Date(),
-    };
-
-    try {
-      // Option 1: Formspree
-      const formData = new FormData(e.target);
-      const response = await fetch(FORMSPREE_URL, {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-      });
-
-      if (response.ok) {
-        setStatus("Message sent successfully!");
-        e.target.reset();
-      } else {
-        setStatus("Oops! Something went wrong.");
-      }
-
-      // Option 2: Firebase
-      // await addMessage(data);
-      // setStatus("Message saved successfully!");
-      // e.target.reset();
-
-    } catch (err) {
-      console.error(err);
-      setStatus("Failed to send message!");
-    }
+    emailjs
+      .sendForm(
+        "service_ua7cn9r", 
+        "template_k6zceml", 
+        form.current,
+        "public_JDVhpogg_PeRydCnr" 
+      )
+      .then(
+        () => {
+          setLoading(false);
+          Swal.fire({
+            title: "Message Sent!",
+            text: "Thanks for reaching out! I’ll get back to you shortly.",
+            icon: "success",
+            background: "rgba(255, 255, 255, 0.15)",
+            color: "#fff",
+            backdrop: `
+              rgba(0, 0, 0, 0.6)
+              url("https://i.gifer.com/origin/8e/8ed51a6fba7c0d2f4d6eec2b9a4e78b1.gif")
+              center top
+              no-repeat
+            `,
+            confirmButtonColor: "#4f46e5",
+            customClass: {
+              popup: "glass-alert",
+            },
+          });
+          e.target.reset();
+        },
+        (error) => {
+          setLoading(false);
+          Swal.fire({
+            title: "Oops!",
+            text: "Something went wrong. Please try again later.",
+            icon: "error",
+            background: "rgba(255, 255, 255, 0.15)",
+            color: "#fff",
+            backdrop: `
+              rgba(0, 0, 0, 0.6)
+              url("https://i.gifer.com/origin/9b/9bda2e7275f6ec2f5826f5a4eb65e0f1.gif")
+              center top
+              no-repeat
+            `,
+            confirmButtonColor: "#ef4444",
+            customClass: {
+              popup: "glass-alert",
+            },
+          });
+          console.error("EmailJS Error:", error.text);
+        }
+      );
   };
 
   return (
-    <section id="contact" className="section contact-section">
-      <div className="container contact-container glass-card">
+    <section id="contact" className="contact-section">
+      <div className="contact-container glass-card">
         <h2 className="section-title">Get in Touch</h2>
         <p className="section-subtitle">
-          Have a project or just want to say hi? Fill the form below!
+          Have a project or idea? Let’s bring it to life together.
         </p>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <input type="text" name="name" placeholder="Your Name" required />
-          <input type="email" name="email" placeholder="Your Email" required />
-          <textarea name="message" placeholder="Your Message" required rows="6" />
-          <button type="submit">Send Message</button>
-          {status && <p className="status-msg">{status}</p>}
+        <form ref={form} onSubmit={sendEmail} className="contact-form">
+          <input
+            type="text"
+            name="from_name"
+            placeholder="Your Name"
+            required
+          />
+          <input
+            type="email"
+            name="from_email"
+            placeholder="Your Email"
+            required
+          />
+          <textarea
+            name="message"
+            placeholder="Your Message"
+            rows="6"
+            required
+          ></textarea>
+          <button type="submit" disabled={loading}>
+            {loading ? "Sending..." : "Send Message"}
+          </button>
         </form>
       </div>
     </section>
