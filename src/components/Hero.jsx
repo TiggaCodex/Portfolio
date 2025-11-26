@@ -21,6 +21,7 @@ const Hero = () => {
           </p>
           <div className="hero-btns">
             <a href="#contact" className="btn-primary">Hire Me</a>
+            <a href="/saad.docx" target="_blank" rel="noopener noreferrer" className="btn-secondary">View Resume</a>
             <a href="#portfolio" className="btn-secondary">My Work</a>
           </div>
         </motion.div>
